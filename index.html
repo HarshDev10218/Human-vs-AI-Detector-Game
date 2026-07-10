@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human vs. AI: The Ultimate Guessing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    
+    <!-- Header & Scoreboard -->
+    <header class="game-header">
+      <div class="brand">
+        <h1>Human vs. AI</h1>
+        <p class="subtitle" id="player-greeting">Can you spot the digital fingerprint?</p>
+      </div>
+      
+      <div class="scoreboard">
+        <div class="score-stat">
+          <p class="stat-label">Score</p>
+          <p id="score-display" class="stat-val cyan-text">0/0</p>
+        </div>
+        <div class="divider"></div>
+        <div class="score-stat">
+          <p class="stat-label">Accuracy</p>
+          <p id="accuracy-display" class="stat-val fuchsia-text">0%</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Start / Welcome Screen View -->
+    <section id="start-view" class="summary-view space-y">
+      <div class="celebration-emoji">🤖</div>
+      <h2>Identify the Imposter</h2>
+      <p class="final-stats">Test your instincts against generative linguistic shortcuts, flawed physics in art, and suspiciously flawless code.</p>
+      
+      <div class="save-score-section">
+        <input type="text" id="start-player-name" placeholder="Enter your name or initials" maxlength="12" class="leaderboard-input">
+        <button onclick="handleStartGame()" class="save-btn">Enter Game</button>
+      </div>
+
+      <!-- Leaderboard preview on entry -->
+      <div class="leaderboard-box">
+        <h3>🏆 Current Top Records</h3>
+        <ol id="start-leaderboard-list" class="leaderboard-list"></ol>
+      </div>
+    </section>
+
+    <!-- 2. Main Game View (Hidden by default) -->
+    <main id="game-view" class="space-y hidden">
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="filter-tabs">
+        <button onclick="setFilter('all')" data-filter="all" class="tab-btn active">All</button>
+        <button onclick="setFilter('text')" data-filter="text" class="tab-btn">Text</button>
+        <button onclick="setFilter('code')" data-filter="code" class="tab-btn">Code</button>
+        <button onclick="setFilter('art')" data-filter="art" class="tab-btn">Art</button>
+      </div>
+
+      <!-- Asset Display Card -->
+      <div class="display-card">
+        <span id="category-badge" class="category-badge">TEXT</span>
+        <pre id="content-display" class="content-text font-sans"></pre>
+      </div>
+
+      <!-- Interaction Controls -->
+      <div class="controls-wrapper">
+        <div id="action-buttons" class="grid-buttons">
+          <button onclick="makeGuess(false)" class="choice-btn human-btn">
+            <span class="btn-title">Human Made</span>
+            <span class="btn-desc">Flawed & authentic</span>
+          </button>
+          
+          <button onclick="makeGuess(true)" class="choice-btn ai-btn">
+            <span class="btn-title">AI Generated</span>
+            <span class="btn-desc">Polished & patterned</span>
+          </button>
+        </div>
+
+        <!-- Feedback Panel -->
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-title" id="feedback-title"></div>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+          <button id="next-btn" onclick="nextQuestion()" class="next-btn">
+            Next Question &rarr;
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. Summary / Game Over View (Hidden by default) -->
+    <section id="summary-view" class="summary-view hidden">
+      <div class="celebration-emoji">🎉</div>
+      <h2>Challenge Complete!</h2>
+      <p id="final-stats" class="final-stats"></p>
+      
+      <!-- Leaderboard display at final view -->
+      <div class="leaderboard-box">
+        <h3>🏆 Updated Top Records</h3>
+        <ol id="end-leaderboard-list" class="leaderboard-list"></ol>
+      </div>
+      
+      <button onclick="resetGame()" class="restart-btn">
+        Play Again
+      </button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
